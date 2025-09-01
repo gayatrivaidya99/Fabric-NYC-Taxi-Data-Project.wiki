@@ -1,7 +1,8 @@
 01. Code used in Pipeline: pl_stg_processing_nyctaxi
-Malvik Vaghadia edited this page on Aug 19, 2024 · [12 revisions](https://github.com/malvik01/Fabric-NYC-Taxi-Data-Project/wiki/01.-Code-used-in-Pipeline:-pl_stg_processing_nyctaxi/_history)
+
 Overall Pipeline
-Screenshot 2024-07-27 at 13 50 23
+<img width="1512" height="261" alt="1" src="https://github.com/user-attachments/assets/b251181a-46a2-4e23-9782-cbc0cf8017f2" />
+
 Latest Processed Data
 For the Script Activity “Latest Processed Data”
 
@@ -17,8 +18,9 @@ Pipeline expression for v_date Set Variable activity
 Copy to Staging
 
 Pre Copy Script
+<img width="512" height="193" alt="2" src="https://github.com/user-attachments/assets/73a52c13-9deb-4e91-a64f-366d07ffcf2a" />
 
-Screenshot 2024-07-27 at 13 22 39
+
 v_end_date
 Pipeline expression for v_end_date Set Variable activity
 
@@ -33,7 +35,8 @@ create procedure stg.data_cleaning_stg
 @start_date datetime2
 as
 delete from stg.nyctaxi_yellow where tpep_pickup_datetime < @start_date or tpep_pickup_datetime > @end_date;
-Screenshot 2024-07-27 at 13 26 43
+<img width="701" height="191" alt="3" src="https://github.com/user-attachments/assets/a1ba5e62-de53-419e-99b9-dd98b39a3b5c" />
+
 SP Loading Staging Metadata
 For the Stored Procedure Activity “SP Loading Staging Metadata”.
 
@@ -64,7 +67,7 @@ AS
         MAX(tpep_pickup_datetime) AS latest_processed_pickup,
         @processed_date AS processed_datetime
     FROM stg.nyctaxi_yellow;
-Screenshot 2024-07-27 at 13 26 01
+<img width="704" height="219" alt="4" src="https://github.com/user-attachments/assets/cdaf09c8-7e6f-4717-af81-46ccb84fb2c2" />
 
 
 
