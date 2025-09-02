@@ -1,8 +1,11 @@
-Overall Pipeline
+****Overall Pipeline****
+
 This is a view of the pipeline using the Stored Procedure rather than the Dataflow Gen2. If you're using a Dataflow you can ignore the code for the SP Process Presentation activity
 
 <img width="838" height="427" alt="2 1" src="https://github.com/user-attachments/assets/b9c698bd-05a1-46ef-9efc-856bf405c258" />
-Create the dbo.nyctaxi_yellow table
+
+****Create the dbo.nyctaxi_yellow table****
+
 This is the initial empty table so we can load the data from the Dataflow/Stored Procedure acivities
 
 ```sql
@@ -22,7 +25,8 @@ CREATE TABLE dbo.nyctaxi_yellow
 );
 ```
 
-SP Processing Presentation
+****SP Processing Presentation****
+
 For the Stored Procedure Activity “SP Processing Presentation ”.
 
 Create the Stored Procedure dbo.process_presentation in the Data Warehouse using the code below.
@@ -63,7 +67,8 @@ INSERT INTO dbo.nyctaxi_yellow
 ```
 
 
-SP Loading Presentation Metadata
+****SP Loading Presentation Metadata****
+
 For the Stored Procedure Activity “SP Loading Staging Metadata”.
 
 Create the Stored Procedure metadata.insert_staging_metadata in the Data Warehouse using the code below.
